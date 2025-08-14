@@ -1,0 +1,44 @@
+[
+  {
+    "id": 0,
+    "name": "Camera",
+    "category": "technology",
+    "description": "Smart camera with protect lazer",
+    "price": 800
+  },
+  {
+    "id": 1,
+    "name": "videocard",
+    "category": "computer components",
+    "description": "9070XT",
+    "price": 1200
+  },
+  {
+    "id": 2,
+    "name": "CPU",
+    "category": "computer components",
+    "description": "9800x3d - this awesome",
+    "price": 500
+  },
+  {
+    "id": 3,
+    "name": "PSY",
+    "category": "computer components",
+    "description": "1000W 3.1",
+    "price": 300
+  },
+  {
+    "id": 4,
+    "name": "usb-killer",
+    "category": "technology",
+    "description": "killer PC",
+    "price": 100
+  },
+    {
+    "id": 5,
+    "name": "usb-flesh",
+    "category": "accessory",
+    "description": "good flesh",
+    "price": 20
+  }
+]

@@ -1,0 +1,22 @@
+<app-filter></app-filter>
+
+<!-- @for -->
+<section class="card-list">
+  <div class="card-list-container">
+    <article class="card">
+      <!-- !ПОфиксить картинку defaultProduct.png-->
+      <div class="card-img">
+        <img src="" alt="product image" />
+      </div>
+      <div class="card-container">
+        <div class="card-name">{{ stat.name }}</div>
+        <div class="card-category">Category: {{ stat.category }}</div>
+        <div class="card-description">{{ stat.description }}</div>
+      </div>
+      <div class="card-footer">
+        <!-- @if(condition) {} else {} позже веруться -->
+        <button>add to favorites</button>
+      </div>
+    </article>
+  </div>
+</section>

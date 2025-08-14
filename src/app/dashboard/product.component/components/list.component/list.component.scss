@@ -1,0 +1,30 @@
+.card-list {
+  margin: 0 auto;
+  width: 80vw;
+  color: #fff;
+  .card-list-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .card {
+    //! В mixins вынести
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+    flex-direction: column;
+
+    height: 25vh;
+    max-width: 15vw;
+
+    padding: 20px;
+
+    background-color: #777777;
+
+    .card-image{
+
+    }
+  }
+}
