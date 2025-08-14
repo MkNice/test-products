@@ -1,6 +1,10 @@
 <div class="container">
-  <input (input)="search($event.target)" type="text" placeholder="type to search" />
-
+  <input
+    (input)="search($event.target)"
+    type="text"
+    placeholder="type to search"
+  />
+  <button [routerLink]="['/favorites']">Favorites</button>
   <select (change)="selectCategory($event.target)">
     @for(category of categories; track $index){
     <option [value]="category">{{ category }}</option>

@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ProductStoreService } from '../../../../core/store/product-store-service';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-params-list',
-  imports: [],
+  imports: [RouterModule],
   templateUrl: './paramsList.component.html',
   styleUrl: './paramsList.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

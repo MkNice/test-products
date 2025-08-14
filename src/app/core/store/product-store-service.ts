@@ -1,4 +1,4 @@
-import { computed, DestroyRef, effect, inject, Injectable, Signal, signal, WritableSignal } from '@angular/core';
+import { computed, DestroyRef, effect, inject, Injectable, signal, WritableSignal } from '@angular/core';
 import { Category, localStorageKeys } from '../../shared/constants/enums';
 import { IProduct } from '../../shared/models/Product.interface';
 import { HttpClient } from '@angular/common/http';
@@ -11,15 +11,18 @@ import { LocalStorageService } from '../services/local-storage.service';
 })
 export class ProductStoreService {
   public categories: WritableSignal<Category[]> = signal([Category.ALL, Category.ACCESSORY, Category.COMPUTER_COMPONENTS, Category.TECHNOLOGY])
+  public currentCategory: WritableSignal<string> = signal(Category.ALL)
   public products: WritableSignal<IProduct[]> = signal([])
   public querrySearch: WritableSignal<string> = signal('')
-  public currentCategory: WritableSignal<string> = signal(Category.ALL)
 
   public debounceQuerry: WritableSignal<string> = signal('');
 
   public getFilteredProducts = computed(this.filterCB.bind(this))
   public debounce = effect(this.debounceCB.bind(this))
   public saveLocalStorage = effect(this.saveLocalStorageCB.bind(this))
+  public favorites = computed(() => {
+    return this.products().filter((product) => this.favoriteIds().has(product.id))
+  })
 
   private productsView = computed(this.productViewCB.bind(this))
   private favoriteIds: WritableSignal<Set<number>> = signal(new Set())
@@ -50,6 +53,7 @@ export class ProductStoreService {
 
   public initializeLocalStorage(): void {
     const favorites = this.getFavorites();
+
     if (!favorites.length) return;
     this.favoriteIds.set(new Set(favorites))
   }
@@ -76,7 +80,9 @@ export class ProductStoreService {
 
   private saveLocalStorageCB() {
     const ids = this.favoriteIds();
-    this.localStorage.setItem<Set<number>>(localStorageKeys.PRODUCTS, ids)
+    console.log(ids);
+
+    this.localStorage.setItem<number[]>(localStorageKeys.PRODUCTS, [...ids])
   }
 
   private debounceCB(): void {
@@ -101,7 +107,6 @@ export class ProductStoreService {
       .pipe(takeUntilDestroyed())
       .subscribe((products) => {
         this.products.set(products)
-        this.initializeLocalStorage();
       })
   }
 }

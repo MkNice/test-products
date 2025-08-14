@@ -1,5 +1,3 @@
-<app-params-list></app-params-list>
-
 <section class="card-list">
   <div class="card-list-container">
     @for(card of products; track card.id){
@@ -14,11 +12,9 @@
         <div class="card-description">{{ card.description }}</div>
       </div>
       <div class="card-footer">
-        @if(!card.isFavorite) {
-        <button (click)="toggleFavorite(card.id)">add to favorites</button>
-        } @else {
-        <button (click)="toggleFavorite(card.id)">remove from favorites</button>
-        }
+        <button (click)="toggleFavorite(card.id)">
+          {{ getAction(card.isFavorite) }} favorites
+        </button>
       </div>
     </article>
     }
