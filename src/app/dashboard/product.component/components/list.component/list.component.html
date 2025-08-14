@@ -1,22 +1,26 @@
-<app-filter></app-filter>
+<app-params-list></app-params-list>
 
-<!-- @for -->
 <section class="card-list">
   <div class="card-list-container">
+    @for(card of products; track card.id){
     <article class="card">
       <!-- !ПОфиксить картинку defaultProduct.png-->
       <div class="card-img">
         <img src="" alt="product image" />
       </div>
       <div class="card-container">
-        <div class="card-name">{{ stat.name }}</div>
-        <div class="card-category">Category: {{ stat.category }}</div>
-        <div class="card-description">{{ stat.description }}</div>
+        <div class="card-name">{{ card.name }}</div>
+        <div class="card-category">Category: {{ card.category }}</div>
+        <div class="card-description">{{ card.description }}</div>
       </div>
       <div class="card-footer">
-        <!-- @if(condition) {} else {} позже веруться -->
-        <button>add to favorites</button>
+        @if(!card.isFavorite) {
+        <button (click)="toggleFavorite(card.id)">add to favorites</button>
+        } @else {
+        <button (click)="toggleFavorite(card.id)">remove from favorites</button>
+        }
       </div>
     </article>
+    }
   </div>
 </section>

@@ -3,9 +3,9 @@
   width: 80vw;
   color: #fff;
   .card-list-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    display: grid;
+    grid-template: '1fr 1fr 1fr 1fr';
+    gap: 2vw
   }
 
   .card {
