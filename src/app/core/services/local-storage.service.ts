@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { localStorageKeys } from '../../shared/constants/enums';
 import { LocalStorageKeys } from '../../shared/types/localStorage.type';
-import { IFavoritesStorage } from '../../shared/models/localStorage.interface';
 
 @Injectable({
   providedIn: 'root'
